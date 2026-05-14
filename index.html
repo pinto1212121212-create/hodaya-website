@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הלכות הבוקר — לימוד ומבחן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=David+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Frank Ruhl Libre', 'David Libre', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #f5ecd7 0%, #ebe0c4 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 16px 8px;
+    color: #2a1f12;
+    line-height: 1.55;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fdf9ee;
+    border: 2px solid #8b6f3f;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(90, 60, 20, 0.25), inset 0 0 0 1px rgba(139, 111, 63, 0.3);
+    padding: 24px 16px;
+    position: relative;
+  }
+
+  .container::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid #c9a961;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  header {
+    text-align: center;
+    padding: 12px 0 18px;
+    border-bottom: 2px double #8b6f3f;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 900;
+    color: #5a2d1f;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: clamp(14px, 3.5vw, 18px);
+    color: #8b6f3f;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .ornament {
+    text-align: center;
+    color: #c9a961;
+    font-size: 18px;
+    margin: 6px 0;
+    letter-spacing: 8px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #8b6f3f;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tab-btn {
+    flex: 1;
+    font-family: inherit;
+    font-size: clamp(14px, 3.5vw, 17px);
+    font-weight: 700;
+    color: #8b6f3f;
+    background: #ebe0c4;
+    border: 1px solid #8b6f3f;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.05);
+  }
+
+  .tab-btn:hover { background: #f0e4cc; }
+
+  .tab-btn.active {
+    background: linear-gradient(180deg, #5a2d1f, #3d1f12);
+    color: #f5ecd7;
+    border-color: #5a2d1f;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.2);
+    transform: translateY(2px);
+  }
+
+  .tab-btn .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: inherit;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    margin-right: 6px;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TOGGLE BUTTON (Q&A tab) */
+  .controls {
+    text-align: center;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .toggle-btn, .primary-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fdf9ee;
+    background: linear-gradient(180deg, #8b6f3f, #6b5530);
+    border: 1px solid #5a4424;
+    border-radius: 6px;
+    padding: 10px 22px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+  }
+
+  .primary-btn {
+    background: linear-gradient(180deg, #5a2d1f, #3d1f12);
+    border-color: #2a1208;
+    font-size: 17px;
+    padding: 12px 32px;
+  }
+
+  .toggle-btn:hover, .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+  .toggle-btn:disabled, .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* SIMAN & SECTION */
+  .siman { margin-bottom: 32px; }
+
+  .siman-title {
+    background: linear-gradient(90deg, #3d1f12 0%, #5a2d1f 50%, #3d1f12 100%);
+    color: #f5ecd7;
+    text-align: center;
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 900;
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    border: 1px solid #c9a961;
+  }
+
+  .siman-title::before, .siman-title::after {
+    content: '✦';
+    color: #c9a961;
+    margin: 0 10px;
+    font-size: 0.7em;
+  }
+
+  .section { margin-bottom: 18px; }
+
+  .section-title {
+    background: linear-gradient(90deg, #5a2d1f, #8b4f2a);
+    color: #f5ecd7;
+    font-size: clamp(14px, 3.8vw, 18px);
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  /* Q&A LAYOUT */
+  .qa {
+    display: grid;
+    grid-template-columns: 36px 1fr 1.2fr;
+    gap: 10px;
+    background: #fffdf6;
+    border-right: 3px solid #c9a961;
+    border-radius: 0 6px 6px 0;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(139, 111, 63, 0.15);
+    align-items: start;
+  }
+
+  .num {
+    background: #5a2d1f;
+    color: #f5ecd7;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+  }
+
+  .question-text {
+    font-size: clamp(13px, 3.4vw, 15.5px);
+    font-weight: 700;
+    color: #2a1f12;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 1px dashed #c9a961;
+  }
+
+  .answer {
+    font-size: clamp(13px, 3.4vw, 15px);
+    color: #4a3520;
+    background: #faf4e0;
+    padding: 8px 10px;
+    border-radius: 4px;
+    line-height: 1.6;
+  }
+
+  body.hide-answers .answer { visibility: hidden; opacity: 0; }
+
+  /* QUIZ STYLES */
+  .quiz-intro {
+    text-align: center;
+    background: linear-gradient(135deg, #fffdf6, #faf4e0);
+    border: 1px solid #c9a961;
+    border-radius: 8px;
+    padding: 24px 18px;
+    margin-bottom: 24px;
+  }
+
+  .quiz-intro h2 {
+    color: #5a2d1f;
+    font-size: clamp(20px, 4.5vw, 26px);
+    margin-bottom: 10px;
+  }
+
+  .quiz-intro p {
+    color: #4a3520;
+    font-size: clamp(14px, 3.5vw, 16px);
+    margin: 8px 0;
+  }
+
+  .quiz-stats {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: #5a2d1f;
+    color: #f5ecd7;
+    padding: 6px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .quiz-progress {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg, #fdf9ee 0%, rgba(253,249,238,0.95) 100%);
+    backdrop-filter: blur(4px);
+    padding: 10px 12px;
+    margin: 0 -16px 16px;
+    border-bottom: 1px solid #c9a961;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #5a2d1f;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    background: #ebe0c4;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid #8b6f3f;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #c9a961, #8b6f3f);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .quiz-q {
+    background: #fffdf6;
+    border: 1px solid #c9a961;
+    border-right: 4px solid #5a2d1f;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(139, 111, 63, 0.12);
+  }
+
+  .quiz-q-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+
+  .quiz-q-num {
+    background: #5a2d1f;
+    color: #f5ecd7;
+    font-weight: 900;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .quiz-q-text {
+    font-size: clamp(15px, 3.8vw, 17px);
+    font-weight: 700;
+    color: #2a1f12;
+    line-height: 1.55;
+    flex: 1;
+    padding-top: 4px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quiz-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #faf4e0;
+    border: 2px solid #d4c498;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-size: clamp(13px, 3.4vw, 15px);
+    color: #2a1f12;
+    line-height: 1.5;
+  }
+
+  .quiz-opt:hover {
+    background: #f0e4cc;
+    border-color: #8b6f3f;
+    transform: translateX(-2px);
+  }
+
+  .quiz-opt input {
+    margin-top: 3px;
+    accent-color: #5a2d1f;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .quiz-opt-letter {
+    background: #8b6f3f;
+    color: #fdf9ee;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .quiz-opt.selected {
+    background: #e8d9b8;
+    border-color: #5a2d1f;
+  }
+
+  .quiz-opt.correct {
+    background: #d4edd4;
+    border-color: #2d6a2d;
+    color: #1a3a1a;
+  }
+
+  .quiz-opt.correct .quiz-opt-letter { background: #2d6a2d; }
+
+  .quiz-opt.wrong {
+    background: #f5d4d4;
+    border-color: #8b2d2d;
+    color: #3a1a1a;
+  }
+
+  .quiz-opt.wrong .quiz-opt-letter { background: #8b2d2d; }
+
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; animation: fadeIn 0.3s; }
+
+  .quiz-feedback.right {
+    background: #e6f4e6;
+    border-right: 3px solid #2d6a2d;
+    color: #1a3a1a;
+  }
+
+  .quiz-feedback.wrong {
+    background: #f9e6e6;
+    border-right: 3px solid #8b2d2d;
+    color: #3a1a1a;
+  }
+
+  .quiz-feedback strong { font-weight: 900; }
+
+  .quiz-submit-wrap {
+    text-align: center;
+    margin: 24px 0;
+    padding: 18px;
+    background: linear-gradient(135deg, #fffdf6, #faf4e0);
+    border: 1px solid #c9a961;
+    border-radius: 8px;
+  }
+
+  .quiz-warning {
+    color: #8b2d2d;
+    font-size: 13px;
+    margin-top: 10px;
+    font-weight: 700;
+    display: none;
+  }
+
+  /* RESULTS */
+  .results {
+    text-align: center;
+    padding: 28px 16px;
+    background: linear-gradient(135deg, #fffdf6, #faf4e0);
+    border: 2px solid #c9a961;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(139, 111, 63, 0.25);
+  }
+
+  .results h2 {
+    color: #5a2d1f;
+    font-size: clamp(22px, 5vw, 30px);
+    margin-bottom: 12px;
+  }
+
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    margin: 18px auto;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fdf9ee;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    border: 4px solid #fdf9ee;
+    position: relative;
+  }
+
+  .score-circle::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1px dashed #c9a961;
+  }
+
+  .score-num {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .score-total {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+
+  .score-pct {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .grade-label {
+    font-size: clamp(18px, 4vw, 22px);
+    font-weight: 900;
+    margin: 12px 0 6px;
+  }
+
+  .grade-msg {
+    color: #4a3520;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px double #8b6f3f;
+    color: #8b6f3f;
+    font-size: 13px;
+  }
+
+  /* Narrow phones */
+  @media (max-width: 520px) {
+    .container { padding: 16px 10px; }
+    .qa {
+      grid-template-columns: 28px 1fr 1fr;
+      gap: 6px;
+      padding: 10px 8px;
+    }
+    .num { width: 26px; height: 26px; font-size: 12px; }
+    .question-text { padding-left: 5px; }
+    .answer { padding: 6px 8px; }
+    .tab-btn { padding: 10px 6px; }
+    .quiz-q { padding: 12px 10px; }
+    .quiz-progress { margin: 0 -10px 14px; padding: 8px 10px; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; border: 1px solid #8b6f3f; }
+    .container::before, .controls, .tabs, .quiz-progress, .quiz-submit-wrap { display: none; }
+    .tab-content { display: block !important; }
+    .qa, .quiz-q { break-inside: avoid; }
+    body.hide-answers .answer { visibility: visible !important; opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="ornament">✦ ✦ ✦</div>
+    <h1>הלכות הבוקר</h1>
+    <div class="subtitle">סימני ב'–ג', י"ח — לימוד ומבחן</div>
+    <div class="ornament">✦ ✦ ✦</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('study')">
+      <span class="badge">74</span>שאלות ותשובות
+    </button>
+    <button class="tab-btn" onclick="switchTab('quiz')">
+      <span class="badge">50</span>מבחן אמריקאי
+    </button>
+  </div>
+
+  <!-- STUDY TAB -->
+  <div id="tab-study" class="tab-content active">
+    <div class="controls">
+      <button class="toggle-btn" onclick="toggleAnswers()">
+        <span id="toggleText">הסתר תשובות</span>
+      </button>
+    </div>
+    <div id="study-content"></div>
+  </div>
+
+  <!-- QUIZ TAB -->
+  <div id="tab-quiz" class="tab-content">
+    <div id="quiz-intro" class="quiz-intro">
+      <h2>מבחן רב-ברירה</h2>
+      <p>20 שאלות אקראיות מתוך מאגר של 50 — חדש בכל פעם. לכל שאלה 4 אפשרויות.</p>
+      <div class="quiz-stats">
+        <span class="stat-pill">20 שאלות</span>
+        <span class="stat-pill">מתוך 50</span>
+        <span class="stat-pill">אקראי</span>
+        <span class="stat-pill">3 סימנים</span>
+      </div>
+      <p style="font-size: 13px; color: #8b6f3f; margin-top: 12px;">סמן את כל התשובות, ולחץ "סיים מבחן" בסוף.</p>
+      <button class="primary-btn" style="margin-top: 14px;" onclick="startQuiz()">התחל את המבחן</button>
+    </div>
+
+    <div id="quiz-active" style="display: none;">
+      <div class="quiz-progress">
+        <span id="progressText">0 / 20</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div id="quiz-questions"></div>
+      <div class="quiz-submit-wrap">
+        <button class="primary-btn" id="submitBtn" onclick="submitQuiz()">סיים מבחן וקבל תוצאות</button>
+        <div class="quiz-warning" id="quizWarning">נא לענות על כל השאלות לפני סיום</div>
+      </div>
+    </div>
+
+    <div id="quiz-results" style="display: none;"></div>
+  </div>
+
+  <footer><div>בסיעתא דשמיא</div></footer>
+</div>
+
+<script>
+  // ===== STUDY DATA =====
+  const studyData = [
+    {
+      siman: "סימן ב' — הלכות נטילת ידיים שחרית",
+      sections: [
+        { title: "סעיף ב' — טעם הנטילה", items: [
+          { q: "למי דומה האדם כשהוא קם בבוקר? ולמי דומה מעשה הנטילה?",
+            a: "האדם דומה לבריה חדשה לעבודת הבורא יתברך שמו. מעשה הנטילה דומה לכהן שהיה מקדש ידיו בכל יום מן הכיור קודם עבודתו." },
+          { q: "איזה פסוק מובא כסמך לנטילת ידיים שחרית?",
+            a: "\"ארחץ בנקיון כפי ואסובבה את מזבחך ה' לשמיע בקול תודה וגו'\"." },
+          { q: "מה הטעם השני (הפנימי) לנטילה?",
+            a: "בשעת השינה הנשמה הקדושה מסתלקת מן האדם, ואז רוח הטומאה באה ושורה על גופו." },
+          { q: "רוח הטומאה מסתלקת מכל הגוף — מאיזה חלק היא לא מסתלקת בלי נטילה?",
+            a: "מן האצבעות — \"שאינו עובר מעליהן עד ששופך עליהן מים\"." },
+          { q: "כמה פעמים שופכים מים, ובאיזה אופן?",
+            a: "שלוש פעמים בסירוגין (בין יד ימין ליד שמאל)." },
+          { q: "ההלכה לגבי הליכת ארבע אמות בלי נטילה?",
+            a: "אסור לילך ארבע אמות בלי נטילת ידיים, אלא אם כן לצורך גדול מאוד." }
+        ]},
+        { title: "סעיף ג' — אופן הנטילה", items: [
+          { q: "תאר את הסדר המדויק: באיזו יד מתחילים?",
+            a: "נוטל את הכלי ביד ימינו ונותנו לשמאל, ושופך תחילה על יד ימין. אחר כך מעביר לימינו ושופך על יד שמאל. וכן שלוש פעמים." },
+          { q: "שיעור אידיאלי ושיעור בשעת הדחק?",
+            a: "אידיאלי — עד פרק הזרוע. בשעת הדחק — עד קשרי האצבעות." },
+          { q: "מדוע צריך לרחוץ גם את הפנים?",
+            a: "כי בצלם אלהים עשה את האדם. ורוחץ פניו לכבוד יוצרו." },
+          { q: "מדוע צריך לרחוץ גם את הפה?",
+            a: "מפני הריר שבתוכו, שצריך להזכיר את השם הגדול בקדושה ובטהרה." },
+          { q: "הפעולה האחרונה?",
+            a: "מנגב ידיו, ויזהר לנגב פניו יפה." }
+        ]},
+        { title: "סעיפים ד'–ה' — רוח רעה ואיסור נגיעה", items: [
+          { q: "למה צריך ליטול דווקא לתוך כלי?",
+            a: "כך נפסקה ההלכה: \"צריך לטול ידיו דווקא לתוך כלי\" (משום שרוח רעה שורה על המים)." },
+          { q: "מה אסור עם מי הנטילה ואיפה לשפוך?",
+            a: "אסור להנות מהם, וישפוך במקום שאין בני אדם הולכים." },
+          { q: "חמשת הדברים שאסור לגעת בהם לפני הנטילה?",
+            a: "פה, חוטם, עיניים, אוזניים, אוכלים." },
+          { q: "הטעם?",
+            a: "רוח רעה שעל הידיים קודם נטילה מזיקה לדברים אלו." }
+        ]},
+        { title: "סעיף ח' — מקרי ספק", items: [
+          { q: "ארבעת המצבים של ספק נטילת ידיים?",
+            a: "(א) השכים ונטל כדינו והיה ער עד אור היום. (ב) ישן שנית בעוד לילה. (ג) הישן ביום שיתין נשמין. (ד) נעור כל הלילה ולא ישן שיתין נשמין." },
+          { q: "מהו \"שיתין נשמין\"?",
+            a: "לערך חצי שעה." },
+          { q: "מה עושים בכל מקרי הספק?",
+            a: "נוטל שלוש פעמים בסירוגין, אבל לא יברך." }
+        ]}
+      ]
+    },
+    {
+      siman: "סימן ג' — דין לבישת בגדיו והילוכן",
+      sections: [
+        { title: "סעיף א' — צניעות בלבישה", items: [
+          { q: "הפסוק היסודי לחובת הצניעות?",
+            a: "\"והצנע לכת עם אלהיך\". לפיכך צריך האדם להיות צנוע בכל אורחותיו." },
+          { q: "הדרך המעשית להתלבש בצניעות?",
+            a: "ילבישנו ויפשיטנו כשהוא שוכב על מטתו מכוסה." },
+          { q: "שני המענים לטוען \"הנני בחדרי חדרים ובחשכה מי רואני\"?",
+            a: "(א) \"הקב\"ה מלא כל הארץ כבודו\" — נגד החדרים. (ב) \"וחשכה כאורה לפניו\" — נגד החשכה." },
+          { q: "לאן מובילות הצניעות והבושת?",
+            a: "מביאות את האדם לידי הכנעה לפניו יתברך שמו." }
+        ]},
+        { title: "סעיף ב' — חוקות הגויים", items: [
+          { q: "שלושת הפסוקים נגד חוקות הגויים?",
+            a: "(א) \"ולא תלכו בחוקות הגוי\". (ב) \"בחוקותיהם לא תלכו\". (ג) \"השמר לך פן תנקש אחריהם\"." },
+          { q: "הדוגמה הקיצונית מהגמרא?",
+            a: "אסור להתדמות להם אפילו ברצועות המנעל." },
+          { q: "ההוראה החיובית — \"חוקי יעקב\"?",
+            a: "לקרוא שמות צנועים וענוים, ולא לפנות אל הרהבים. להבדל מהם במלבוש, בדיבור ובמעשים — כשם שמובדל מהם בדעת ה'." },
+          { q: "הפסוק החותם?",
+            a: "\"ואבדיל אתכם מן העמים\"." }
+        ]},
+        { title: "סעיף ג'–ד' — איכות הבגדים והקדמת ימין", items: [
+          { q: "שני הקצוות שיש להימנע — והבעיה של כל אחד?",
+            a: "(א) בגדים יקרים — מביאים לגאוה. (ב) פחותים או מלוכלכים — שלא יתבזה בעיני הבריות. הדרך: ממוצעים ונקיים." },
+          { q: "הציטוט הקיצוני על מנעלים?",
+            a: "\"לעולם ימכור אדם אפילו קורות ביתו ויקח מנעלים לרגליו\"." },
+          { q: "שלוש הראיות לחשיבות הימין?",
+            a: "(א) לעניין עבודה. (ב) לטהרה — בהן יד ובהן רגל של מצורע. (ג) למצות חליצה." },
+          { q: "מתי השמאל קודם, ומדוע?",
+            a: "לעניין קשירה — השמאל חשוב, מפני שבו קושרים את התפילין." },
+          { q: "סדר נעילת מנעלים שיש בהם קשירה (4 שלבים)?",
+            a: "(1) נועל ימין בלי לקשור. (2) נועל שמאל וקושר. (3) חוזר וקושר את ימין. (4) בשאר בגדים — ימין קודם." }
+        ]},
+        { title: "סעיף ה' — שני בגדים יחד", items: [
+          { q: "האיסור והטעם?",
+            a: "יזהר מללבוש שני בגדים ביחד — משום דקשה לשכחה." }
+        ]}
+      ]
+    },
+    {
+      siman: "סימן י\"ח — הלכות תפילת שמונה עשרה",
+      sections: [
+        { title: "סעיף א' — זמן התפילה", items: [
+          { q: "מתי לכתחילה זמן תחילת תפילת שחרית, ומתי בדיעבד?",
+            a: "לכתחילה — מנץ החמה. בדיעבד — יוצא משעלה עמוד השחר." },
+          { q: "עד מתי נמשך הזמן?",
+            a: "זמנה נמשך עד שליש היום. אחר כך — איבד \"שכר תפילה בזמנה\", אבל עוד יכול עד חצות." },
+          { q: "מי שעבר במזיד עד חצות ולא התפלל?",
+            a: "אין לו תשלומין — \"מעוות לא יוכל לתקון\"." }
+        ]},
+        { title: "סעיף ב' — סמיכת גאולה לתפילה", items: [
+          { q: "מה האיסור החמור בין \"גאל ישראל\" לשמונה עשרה?",
+            a: "אסור להפסיק — אפילו לקדיש, קדושה וברכו." },
+          { q: "ההבדל בין שחרית לערבית?",
+            a: "בשחרית — אסור להפסיק כלל. בערבית — מותר להפסיק בין הברכה לתפילה." },
+          { q: "מה עושה השומע קדיש/קדושה באמצע?",
+            a: "ישתוק ויכוון למה שאומרים, וייחשב כעונה." }
+        ]},
+        { title: "סעיף ג' — יראת השכינה", items: [
+          { q: "הפסוק היסודי לכוונת המתפלל?",
+            a: "\"שויתי ה' לנגדי תמיד\" — לדעת שהשכינה כנגדו." },
+          { q: "ההמחשה המעשית?",
+            a: "אם היה מדבר לפני מלך בשר ודם, ודאי היה מסדר דבריו ומקבצם יפה לבל יכשל. קל וחומר לפני מלך מלכי המלכים." },
+          { q: "למה גם המחשבות חשובות?",
+            a: "כי לפניו — המחשבה כמו דיבור, וכל המחשבות הוא חוקר." },
+          { q: "מה צריך לחשוב קודם התפילה?",
+            a: "ברוממות וגדלות ה' יתברך, ובשפלות האדם, ולהסיר תענוגי האדם מלבו." }
+        ]},
+        { title: "סעיף ד' — פירוש המילים", items: [
+          { q: "החובה לגבי המילים?",
+            a: "לכוון בלבו את פירוש המילים שמוציא בשפתיו." },
+          { q: "הפסוק שמסמיכים?",
+            a: "\"תכין לבם תקשיב אזנך\"." },
+          { q: "מה הדין במי שאינו יכול להבין?",
+            a: "לפחות יחשוב בדברים המכינים את הלב ומכוונים את לבו לאביו שבשמים." },
+          { q: "אם באה מחשבה זרה באמצע?",
+            a: "ישתוק וימתין עד שתתבטל המחשבה." }
+        ]},
+        { title: "סעיף ה' — תנוחת הגוף", items: [
+          { q: "כיצד עומדים הרגליים, ומה הדמיון למלאכים?",
+            a: "רגליים זו אצל זו — להידמות למלאכים, \"ורגליהם רגל ישרה\"." },
+          { q: "פרטי תנוחת הגוף?",
+            a: "ראש כפוף מעט, עיניים על הסידור, ידיים על הלב — ימין על שמאל." },
+          { q: "הרגש הפנימי?",
+            a: "אימה, יראה והכנעה — כעני העומד בפתח." }
+        ]},
+        { title: "סעיף ו' — תפילה בלחש", items: [
+          { q: "האיזון המדויק בעוצמת הקול?",
+            a: "האדם בעצמו ישמע מה שהוא אומר, וחברו שבצדו לא ישמע קולו." },
+          { q: "המקור התנכי?",
+            a: "חנה — \"רק שפתיה נעות וקולה לא ישמע\"." }
+        ]},
+        { title: "סעיף ז' — תנוחה וחולה", items: [
+          { q: "הכלל לסמיכה בתפילה?",
+            a: "לא ייסמך על שום דבר — אפילו סמיכה כל דהיא." },
+          { q: "ההיתר לחולה קצת, ובאיזה תנאי?",
+            a: "יכול להתפלל יושב או שוכב — בתנאי שיכול לכוון דעתו." },
+          { q: "מי שלא יכול אפילו להוציא בפיו?",
+            a: "מכל מקום יהרהר בלבו." }
+        ]},
+        { title: "סעיף ח' — חציצות וסביבת תפילה", items: [
+          { q: "שיעור חציצה לעניין הקיר?",
+            a: "דבר שגבוה י' טפחים בינו לבין הקיר." },
+          { q: "הפסוק שמסמיכים?",
+            a: "\"ויסב חזקיהו פניו אל הקיר ויתפלל\"." },
+          { q: "האם דבר גדול חוצץ — ומתי לא?",
+            a: "דבר גדול שהוא קבוע (כגון ארון ותיבה) — אינו חוצץ." },
+          { q: "דבר קטן — מתי לא נחשב הפסק?",
+            a: "עד ד' טפחים — לא חשיב הפסק." },
+          { q: "האם אדם חוצץ?",
+            a: "לא — אדם אינו חוצץ." },
+          { q: "כנגד ציור — מה הפתרון? וכנגד מראה?",
+            a: "כנגד ציור/בגד/כותל מצויר — יסגור עיניו. כנגד מראה — אסור אפילו בעיניים סגורות." },
+          { q: "למה אסור להתפלל במקום פרוץ כשדה?",
+            a: "כי במקום צניעות חלה עליו אימת המלך ולבו נשבר ונכנע." },
+          { q: "ההיתר לעובר דרך?",
+            a: "בדרך — מותר בשדה. ואם אפשר, יתפלל בין האילנות." }
+        ]},
+        { title: "סעיף י\"א — כריעות", items: [
+          { q: "כמה כריעות בשמונה עשרה ובאילו מקומות?",
+            a: "ארבע: בתחילת ברכה ראשונה ובסופה, ובברכת מודים בתחילתה ובסופה." },
+          { q: "שלושת השלבים: \"ברוך\" – \"אתה\" – \"ה'\"?",
+            a: "ברוך — כורע בברכיים. אתה — משתחווה עד שהקשרים של חוליות השדרה בולטים. השם — זוקף בנחת." },
+          { q: "הפסוק שמסמיכים על הזקיפה?",
+            a: "\"ה' זוקף כפופים\"." },
+          { q: "גדר \"כריעה יותר מדאי\" — ומדוע אסור?",
+            a: "עד שיהיה פיו כנגד החגור — זהו דרך יוהרא." },
+          { q: "הקלה לזקן וחולה?",
+            a: "כיון שהרכין ראשו — דיו." },
+          { q: "איסור נוסף לגבי השתחויות?",
+            a: "אסור להוסיף השתחויות בשאר הברכות — לא בתחילתן ולא בסופן." }
+        ]},
+        { title: "סעיף י\"ב — סיום ופסיעות", items: [
+          { q: "מה אומרים אחרי השמונה עשרה לפני \"עושה שלום\"?",
+            a: "\"אלהי נצור\" וכו'." },
+          { q: "למה דומה הפסיעה לאחור?",
+            a: "כעבד הנפטר מרבו." },
+          { q: "שיעור פסיעה מינימלי?",
+            a: "אגודל בצד עקב (לכל הפחות)." },
+          { q: "שלושה איסורים בעניין הפסיעות?",
+            a: "(א) לא פסיעות גסות. (ב) לא יותר מג'. (ג) לא להתחיל ברגל ימין." },
+          { q: "סדר הרגליים בשלוש הפסיעות?",
+            a: "(1) שמאל. (2) ימין. (3) שמאל." },
+          { q: "למה הופך פניו לשמאלו ב\"עושה שלום\"?",
+            a: "כי שמאל המתפלל הוא ימין השכינה שכנגדו בתפילה." },
+          { q: "למה התפילה מסתיימת בבקשת בית המקדש?",
+            a: "כי התפילה היא במקום העבודה — לכן מתפללים על בנייתו." },
+          { q: "הטעם העמוק לפסיעה ראשונה ברגל שמאל?",
+            a: "דרך הליכת אדם רגילה לעקור ימין תחילה. כאן שמאל תחילה — להראות כאילו כבד עליו להיפטר מלפני המקום." }
+        ]},
+        { title: "סעיף י\"ג — חזרה למקום", items: [
+          { q: "אחרי שכלו הפסיעות — מה אסור, ועד מתי?",
+            a: "לא יחזיר פניו למערב, ולא יחזור למקומו — עד שיגיע השליח ציבור לקדושה." }
+        ]},
+        { title: "סעיף י\"ד — איסור רמיזה בתפילה", items: [
+          { q: "אילו רמיזות אסורות בשמונה עשרה?",
+            a: "לא ירמוז בעיניו, לא יקרוץ בשפתיו, לא יראה באצבעותיו." },
+          { q: "מה הדין לקדיש, קדושה וברכו באמצע?",
+            a: "אינו פוסק — ישתוק ויכוון, וייחשב לו כעונה." },
+          { q: "החריג של \"אלהי נצור\"?",
+            a: "מותר להפסיק לדברים שמפסיקים בהם באמצע פרק של ברכות ק\"ש (סימן ט\"ז)." },
+          { q: "מה כדאי לומר לפני הפסיעות?",
+            a: "אם אפשר — יאמר תחילה \"יהיו לרצון\" וגו', ואז יפסע ג' פסיעות." }
+        ]},
+        { title: "סעיף כ\"א — מרחק לעבור לפני מתפלל", items: [
+          { q: "כמה אסור לעבור לפני מתפלל שמונה עשרה?",
+            a: "תוך ארבע אמות." },
+          { q: "אם אחד גמר ומאחוריו אדם עדיין מתפלל — מה אסור?",
+            a: "אסור לראשון לפסוע ג' פסיעות לאחור — שזה כעובר לפני המתפלל." },
+          { q: "מאיזה צד מותר לעבור?",
+            a: "מהצדדים — מותר. ומאחוריו — מותר ועוד יותר." }
+        ]}
+      ]
+    }
+  ];
+
+  // ===== QUIZ DATA (50 questions) =====
+  // correct = index (0–3) of correct answer
+  const quizData = [
+    // --- סימן ב' ---
+    { siman: "ב'", q: "למי דומה האדם כשקם ממיטתו בבוקר?",
+      options: ["לתינוק שזה עתה נולד", "לבריה חדשה לעבודת הבורא", "לחייל היוצא לקרב", "למלך היושב בכסאו"],
+      correct: 1, exp: "האדם דומה לבריה חדשה לעבודת הבורא, ולכן צריך נטילה כקידוש לעבודתו." },
+
+    { siman: "ב'", q: "למי דומה מעשה הנטילה?",
+      options: ["למלך הרוחץ ידיו לסעודה", "ללוי המשרת בבית המקדש", "לכהן המקדש ידיו מן הכיור", "לאיש הטובל בלילה"],
+      correct: 2, exp: "כמו כהן שהיה מקדש ידיו בכל יום מן הכיור קודם עבודתו." },
+
+    { siman: "ב'", q: "איזה פסוק מובא כסמך לנטילת ידיים שחרית?",
+      options: ["\"ידי רחצתי במים\"", "\"ארחץ בנקיון כפי ואסובבה את מזבחך\"", "\"וקדשתם את הכיור\"", "\"ורחצו ידיהם ורגליהם\""],
+      correct: 1, exp: "פסוק זה מתהלים הוא הסמך לנטילה כסיבוב את המזבח של עבודת הבורא." },
+
+    { siman: "ב'", q: "רוח הטומאה מסתלקת מהגוף כשניעורים — חוץ מאיזה חלק?",
+      options: ["הראש", "הלב", "הפנים", "האצבעות"],
+      correct: 3, exp: "מן האצבעות הרוח לא יוצאת בלי נטילה — \"שאינו עובר מעליהן עד ששופך עליהן\"." },
+
+    { siman: "ב'", q: "כמה פעמים שופכים על כל יד, ובאיזה אופן?",
+      options: ["פעם אחת רצופה", "שתי פעמים על כל יד", "שלוש פעמים בסירוגין", "ארבע פעמים רצופות"],
+      correct: 2, exp: "שלוש פעמים בסירוגין — מתחלפים בין ימין לשמאל בכל שפיכה." },
+
+    { siman: "ב'", q: "מהי ההלכה לגבי הליכת ארבע אמות בלי נטילה?",
+      options: ["מותר תמיד", "אסור גם לצורך גדול", "אסור, אלא אם כן לצורך גדול מאוד", "תלוי במנהג"],
+      correct: 2, exp: "כך נפסק: אסור — מלבד צורך גדול מאוד." },
+
+    { siman: "ב'", q: "באיזו יד נוטלים את הכלי תחילה ועל איזו יד שופכים תחילה?",
+      options: ["נוטל בשמאל, שופך על שמאל", "נוטל בימין, מעביר לשמאל, שופך על ימין", "נוטל בימין, שופך על ימין", "אין סדר קבוע"],
+      correct: 1, exp: "נוטל את הכלי ביד ימין, מעביר לשמאל, ואז שופך תחילה על יד ימין." },
+
+    { siman: "ב'", q: "מה השיעור האידיאלי של הנטילה?",
+      options: ["עד קשרי האצבעות", "עד פרק הזרוע", "עד המרפק", "רק כף היד"],
+      correct: 1, exp: "פרק הזרוע הוא השיעור האידיאלי. קשרי האצבעות הוא רק בשעת הדחק." },
+
+    { siman: "ב'", q: "למה רוחצים גם את הפנים בבוקר?",
+      options: ["נקיון לקראת ק\"ש", "כי בצלם אלהים עשה את האדם", "אימת המלך", "כדי להתעורר"],
+      correct: 1, exp: "רוחץ פניו לכבוד יוצרו — \"בצלם אלהים עשה את האדם\"." },
+
+    { siman: "ב'", q: "לאיזה כלי צריך ליטול את הידיים?",
+      options: ["דווקא לתוך כלי", "דווקא במים זורמים", "ישירות לקרקע", "על אבן גדולה"],
+      correct: 0, exp: "דווקא לתוך כלי — משום שרוח רעה שורה על המים." },
+
+    { siman: "ב'", q: "מה אסור לעשות עם מי הנטילה?",
+      options: ["להשתמש לרגליים", "לשתות מהם", "להנות מהם", "להשקות צמחים"],
+      correct: 2, exp: "אסור להנות ממי הנטילה מפני שרוח רעה שורה עליהם." },
+
+    { siman: "ב'", q: "באיזה איבר מותר לגעת קודם נטילה?",
+      options: ["פה", "עיניים", "אוזניים", "אף אחד מהאיברים (כולם אסורים)"],
+      correct: 3, exp: "אסור לגעת בפה, חוטם, עיניים, אוזניים, אוכלים — מפני שרוח רעה מזיקה." },
+
+    { siman: "ב'", q: "מהו \"שיתין נשמין\" לערך?",
+      options: ["10 דקות", "רבע שעה", "חצי שעה", "שעה"],
+      correct: 2, exp: "כחצי שעה — שיעור של שינת ביום הקובעת לעניין נטילה." },
+
+    { siman: "ב'", q: "במקרה של ספק נטילת ידיים — מה עושים?",
+      options: ["נוטלים ומברכים", "לא נוטלים", "נוטלים בלי לברך", "מחכים לרב"],
+      correct: 2, exp: "נוטל שלוש פעמים בסירוגין — אבל לא יברך, כי ספק ברכות להקל." },
+
+    // --- סימן ג' ---
+    { siman: "ג'", q: "מה הפסוק היסודי לחובת הצניעות בלבישה?",
+      options: ["\"ועשית הישר והטוב\"", "\"והצנע לכת עם אלהיך\"", "\"קדושים תהיו\"", "\"ושמרתם את עצמותיכם\""],
+      correct: 1, exp: "מהפסוק \"והצנע לכת\" לומדים שהאדם צריך להיות צנוע בכל אורחותיו." },
+
+    { siman: "ג'", q: "מהי הדרך המעשית להתלבש בצניעות?",
+      options: ["לעצום עיניים בעת הלבישה", "להתלבש בחושך מוחלט", "להתלבש כשהוא שוכב על מטתו מכוסה", "להתלבש מהר ככל האפשר"],
+      correct: 2, exp: "ילבישנו ויפשיטנו כשהוא שוכב על מטתו מכוסה." },
+
+    { siman: "ג'", q: "מה התשובה לטוען \"בחדרי חדרים ובחשכה מי רואני\"?",
+      options: ["הקב\"ה רואה הכל", "שכינה בכל מקום", "\"הקב\"ה מלא כל הארץ כבודו, וחשכה כאורה לפניו\"", "\"ה' רואה את הלב\""],
+      correct: 2, exp: "שני נימוקים יחד: על \"חדרי חדרים\" — מלא כל הארץ כבודו. על \"חשכה\" — חשכה כאורה." },
+
+    { siman: "ג'", q: "כמה פסוקים מובאים נגד חוקות הגויים?",
+      options: ["אחד", "שניים", "שלושה", "ארבעה"],
+      correct: 2, exp: "(א) \"ולא תלכו בחוקות הגוי\". (ב) \"בחוקותיהם לא תלכו\". (ג) \"השמר לך פן תנקש אחריהם\"." },
+
+    { siman: "ג'", q: "עד היכן מגיע איסור ההידמות לגויים לפי הגמרא?",
+      options: ["רק במלבושים העיקריים", "רק בשערות הראש", "רק בעיקרי דת", "אפילו ברצועות המנעל"],
+      correct: 3, exp: "הדוגמה הקיצונית: \"אפילו ברצועות המנעל\" — פרט קטן מאוד." },
+
+    { siman: "ג'", q: "מהו הפסוק החותם של סעיף חוקות הגויים?",
+      options: ["\"קדושים תהיו\"", "\"ואבדיל אתכם מן העמים\"", "\"אתם בנים לה' אלהיכם\"", "\"כי גוי קדוש אתה\""],
+      correct: 1, exp: "\"ואבדיל אתכם מן העמים\" — הפסוק החותם, המראה שההבדלה היא בכל תחום." },
+
+    { siman: "ג'", q: "איזה סוג בגדים יש להעדיף?",
+      options: ["הכי יקרים שאפשר", "הכי פשוטים שאפשר", "ממוצעים ונקיים", "שחורים בלבד"],
+      correct: 2, exp: "הדרך הממוצעת: לא יקרים שיביאו לגאוה, ולא פחותים שיתבזה בעיני הבריות." },
+
+    { siman: "ג'", q: "מהי בעיית בגדים יקרים?",
+      options: ["מאבדים ממון", "מביאים לידי גאוה", "מתבזה בעיני הבריות", "קשה לכבסם"],
+      correct: 1, exp: "בגדים יקרים — בעייתם שהם \"מביאים את האדם לידי גאוה\"." },
+
+    { siman: "ג'", q: "השלם את הציטוט: \"לעולם ימכור אדם אפילו...\"",
+      options: ["כליו ויקנה תפילין", "ספריו ויקנה אוכל", "קורות ביתו ויקח מנעלים לרגליו", "זהבו ויקנה ספרי קודש"],
+      correct: 2, exp: "ביטוי קיצוני להראות עד כמה חשוב לאדם להיות מנועל." },
+
+    { siman: "ג'", q: "מה אינה אחת מהראיות שמובאות לחשיבות הימין?",
+      options: ["לעניין עבודה במקדש", "לטהרה (בהן יד של מצורע)", "למצות חליצה", "למצות מילה"],
+      correct: 3, exp: "שלוש הראיות בטקסט: עבודה, טהרה, וחליצה. מילה אינה שם." },
+
+    { siman: "ג'", q: "במה דווקא השמאל קודם?",
+      options: ["בלבישה", "בקשירה", "בפשיטה", "בהליכה"],
+      correct: 1, exp: "לעניין קשירה — השמאל חשוב יותר מפני שבו קושרים את התפילין." },
+
+    { siman: "ג'", q: "בלבישת מנעלים שיש בהם קשירה — מה הסדר הנכון?",
+      options: ["ימין נועל וקושר, אחר כך שמאל", "שמאל נועל וקושר, אחר כך ימין", "ימין נועל בלי לקשור, שמאל נועל וקושר, ואז קושר ימין", "שניהם בו זמנית"],
+      correct: 2, exp: "סדר מורכב: ימין נועל בלי לקשור (לכבוד ימין), שמאל נועל וקושר (חשיבות הקשירה), ואז ימין קושר." },
+
+    { siman: "ג'", q: "מהו הטעם לאיסור לבישת שני בגדים יחד?",
+      options: ["משום מאיסה", "משום שקשה לשכחה", "משום ריבוי בגדים", "משום פגם בכבוד"],
+      correct: 1, exp: "\"קשה לשכחה\" — מזיק לזכרון." },
+
+    // --- סימן יח ---
+    { siman: "י\"ח", q: "מתי לכתחילה זמן תפילת שחרית?",
+      options: ["משעלה עמוד השחר", "מנץ החמה", "משלוש שעות", "בכל שעה ביום"],
+      correct: 1, exp: "מנץ החמה לכתחילה. עמוד השחר זה רק בדיעבד." },
+
+    { siman: "י\"ח", q: "מה דין מי שעבר במזיד עד חצות ולא התפלל שחרית?",
+      options: ["יכול להתפלל אחר חצות", "מקבל תשלומין במנחה", "\"מעות לא יוכל לתקון\" — אין לו תיקון", "מחויב בתענית"],
+      correct: 2, exp: "אבד את התפילה — \"מעוות לא יוכל לתקון\". אין לו תשלומין." },
+
+    { siman: "י\"ח", q: "מה האיסור בין \"גאל ישראל\" לשמונה עשרה בשחרית?",
+      options: ["אסור להפסיק אפילו לקדיש, קדושה וברכו", "מותר רק לקדיש", "מותר רק לקדושה", "מותר להכל"],
+      correct: 0, exp: "אסור להפסיק כלל בשחרית — אפילו לקדיש, קדושה וברכו. שותק ומכוון." },
+
+    { siman: "י\"ח", q: "מהו הפסוק היסודי לכוונת המתפלל?",
+      options: ["\"וידעת היום\"", "\"שויתי ה' לנגדי תמיד\"", "\"ואהבת את ה' אלהיך\"", "\"ובחרת בחיים\""],
+      correct: 1, exp: "פסוק זה מתהלים — לדעת שהשכינה כנגדו תמיד, וביחוד בתפילה." },
+
+    { siman: "י\"ח", q: "למה גם המחשבות חשובות בתפילה?",
+      options: ["משום שזה רגיל", "כי לפניו — מחשבה כדיבור, וכל המחשבות הוא חוקר", "כדי לקיים מצוה", "משום שהאויר שומע"],
+      correct: 1, exp: "\"לפניו יתברך, המחשבה כמו דיבור, וכל המחשבות הוא חוקר\"." },
+
+    { siman: "י\"ח", q: "מה הפסוק שמדריך על חובת כוונת פירוש המילים?",
+      options: ["\"ודברת בם\"", "\"תכין לבם תקשיב אזנך\"", "\"השמע אזנך\"", "\"הסכת ושמע\""],
+      correct: 1, exp: "פסוק זה מהתפילה: \"תכין לבם תקשיב אזנך\" — לכוון בלב." },
+
+    { siman: "י\"ח", q: "כיצד עומדים הרגליים בתפילה?",
+      options: ["זו לפני זו", "רחבות זו מזו", "זו אצל זו — להידמות למלאכים", "כל אופן שמרגיש נוח"],
+      correct: 2, exp: "\"ורגליהם רגל ישרה\" — להידמות למלאכים. רגליים יחד." },
+
+    { siman: "י\"ח", q: "באיזו עוצמת קול יש להתפלל בלחש?",
+      options: ["חרישית לחלוטין", "שהאדם בעצמו ישמע, וחברו שבצדו לא ישמע", "שהציבור ישמע", "רק שפתיים נעות בלי קול כלל"],
+      correct: 1, exp: "האיזון: הוא עצמו שומע, אבל החבר לידו לא שומע." },
+
+    { siman: "י\"ח", q: "מהו המקור התנכי לתפילה בלחש?",
+      options: ["משה", "דוד", "חנה", "שלמה"],
+      correct: 2, exp: "חנה — \"רק שפתיה נעות וקולה לא ישמע\". ממנה לומדים את דין הלחש." },
+
+    { siman: "י\"ח", q: "מה ההיתר לחולה קצת בתפילה?",
+      options: ["פטור לגמרי", "חייב לעמוד גם בקושי", "יכול יושב או שוכב, בתנאי שיכול לכוון דעתו", "רק יושב — לא שוכב"],
+      correct: 2, exp: "התנאי המכריע: שיוכל לכון דעתו. אם כן — אפילו שוכב מותר." },
+
+    { siman: "י\"ח", q: "מהו שיעור החציצה בין המתפלל לקיר?",
+      options: ["טפח", "ארבעה טפחים", "עשרה טפחים", "אמה"],
+      correct: 2, exp: "דבר שגבוה עשרה טפחים בינו לבין הקיר — חוצץ." },
+
+    { siman: "י\"ח", q: "מהו הפסוק שמסמיכים על דין החציצה?",
+      options: ["\"פנו אלי\"", "\"ויסב חזקיהו פניו אל הקיר ויתפלל\"", "\"אקרא לאלהים עליון\"", "\"תפלת עני כי יעטף\""],
+      correct: 1, exp: "מחזקיהו לומדים — שצריך להתפלל כנגד הקיר בלי חציצה." },
+
+    { siman: "י\"ח", q: "כנגד מראה — מה הדין?",
+      options: ["מותר בעיניים פתוחות", "מותר בעיניים סגורות", "אסור אפילו בעיניים סגורות", "צריך לכבד את הראי"],
+      correct: 2, exp: "מראה חמורה יותר מציור — אסורה אפילו בעיניים סגורות." },
+
+    { siman: "י\"ח", q: "למה אסור להתפלל במקום פרוץ כשדה?",
+      options: ["סכנה", "אין שכינה", "במקום צניעות חלה אימת המלך והלב נכנע", "מזיקים"],
+      correct: 2, exp: "במקום צניעות יש יראת המלך, הלב נשבר ונכנע — וזה כל מהות התפילה." },
+
+    { siman: "י\"ח", q: "כמה כריעות בשמונה עשרה ובאילו ברכות?",
+      options: ["2 — באבות בלבד", "3 — אבות, גבורות, מודים", "4 — בתחילת וסיום אבות, ובתחילת וסיום מודים", "5"],
+      correct: 2, exp: "ארבע כריעות: שתיים באבות, שתיים במודים — תחילה וסוף בכל אחת." },
+
+    { siman: "י\"ח", q: "מתי בתוך הכריעה זוקפים?",
+      options: ["בלי לזקוף עד אחר הברכה", "קודם אמירת השם — \"ה' זוקף כפופים\"", "אחרי הסיום", "באמצע המילה \"אתה\""],
+      correct: 1, exp: "זוקף קודם השם — מפסוק \"ה' זוקף כפופים\". זוקף בנחת ומיד אומר השם." },
+
+    { siman: "י\"ח", q: "מהי \"כריעה יותר מדאי\" שאסורה?",
+      options: ["שיכרע בכוח רב", "שיהיה פיו כנגד החגור — דרך יוהרא", "שלא יזקוף", "שיכרע בקול"],
+      correct: 1, exp: "הגדר: פיו כנגד החגור. זה דרך יוהרא — מראה גאוה לא ענוה." },
+
+    { siman: "י\"ח", q: "למה דומה הפסיעה לאחור בסיום התפילה?",
+      options: ["ליציאה ממקדש", "לעבד הנפטר מרבו", "ליציאה מסעודת מלך", "להליכת חתן"],
+      correct: 1, exp: "\"כעבד הנפטר מרבו\" — נסיגה מכובדת מלפני המלך." },
+
+    { siman: "י\"ח", q: "מהו שיעור פסיעה מינימלי?",
+      options: ["צעד רגיל", "רגל מלאה", "אגודל בצד עקב", "חצי רגל"],
+      correct: 2, exp: "השיעור: אגודל בצד עקב — לכל הפחות." },
+
+    { siman: "י\"ח", q: "באיזו רגל פוסעים תחילה?",
+      options: ["ימין", "שמאל", "הנוחה לו", "שתיהן יחד"],
+      correct: 1, exp: "שמאל תחילה — סדר הפסיעות: שמאל, ימין, שמאל." },
+
+    { siman: "י\"ח", q: "מהו הטעם העמוק שמתחילים דווקא ברגל שמאל?",
+      options: ["משום צד הרחמים", "משום הגבורה", "כי דרך הליכה רגילה לעקור ימין תחילה — כאן הפוך, להראות שכבד עליו להיפטר", "לזכר חוויה היסטורית"],
+      correct: 2, exp: "טעם פסיכולוגי: רגיל לעקור ימין תחילה. כאן עוקר שמאל = מסרב במידה מסוימת לעזוב." },
+
+    { siman: "י\"ח", q: "למה הופך פניו לשמאלו ב\"עושה שלום\"?",
+      options: ["משום הגבורה", "כי שמאלו הוא ימין השכינה שכנגדו", "כדי לראות הציבור", "משום שמאל גובר"],
+      correct: 1, exp: "השכינה כנגד פני המתפלל — לכן השמאל שלו הוא הימין שלה." },
+
+    { siman: "י\"ח", q: "כמה אסור לעבור לפני מתפלל שמונה עשרה?",
+      options: ["טפח", "אמה", "ארבע אמות", "עשר אמות"],
+      correct: 2, exp: "תוך ארבע אמות — כדי שלא יפריע לכוונתו." }
+  ];
+
+  // ===== STUDY RENDER =====
+  function renderStudy() {
+    const content = document.getElementById('study-content');
+    let num = 1, html = '';
+    for (const siman of studyData) {
+      html += `<div class="siman"><div class="siman-title">${siman.siman}</div>`;
+      for (const section of siman.sections) {
+        html += `<div class="section"><div class="section-title">${section.title}</div>`;
+        for (const item of section.items) {
+          html += `<div class="qa">
+            <div class="num">${num}</div>
+            <div class="question-text">${item.q}</div>
+            <div class="answer">${item.a}</div>
+          </div>`;
+          num++;
+        }
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+    content.innerHTML = html;
+  }
+
+  function toggleAnswers() {
+    document.body.classList.toggle('hide-answers');
+    document.getElementById('toggleText').textContent =
+      document.body.classList.contains('hide-answers') ? 'הצג תשובות' : 'הסתר תשובות';
+  }
+
+  // ===== TABS =====
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== QUIZ =====
+  const QUIZ_SIZE = 20;
+  let activeQuiz = [];          // The 20 questions selected for this session
+  let userAnswers = [];          // User's answers for the active 20
+  let quizSubmitted = false;
+  const letters = ['א', 'ב', 'ג', 'ד'];
+
+  function pickRandomQuiz() {
+    // Fisher-Yates shuffle indices, then take the first QUIZ_SIZE
+    const indices = [...Array(quizData.length).keys()];
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    activeQuiz = indices.slice(0, QUIZ_SIZE).map(i => quizData[i]);
+    userAnswers = new Array(QUIZ_SIZE).fill(null);
+  }
+
+  function startQuiz() {
+    pickRandomQuiz();
+    document.getElementById('quiz-intro').style.display = 'none';
+    document.getElementById('quiz-active').style.display = 'block';
+    renderQuiz();
+    updateProgress();
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-questions');
+    let html = '';
+    activeQuiz.forEach((item, qIdx) => {
+      html += `<div class="quiz-q" id="q-${qIdx}">
+        <div class="quiz-q-header">
+          <div class="quiz-q-num">${qIdx + 1}</div>
+          <div class="quiz-q-text">
+            <span style="display:inline-block;background:#c9a961;color:#3d1f12;padding:1px 8px;border-radius:8px;font-size:11px;margin-left:8px;vertical-align:middle;">סימן ${item.siman}</span>
+            ${item.q}
+          </div>
+        </div>
+        <div class="quiz-options">`;
+      item.options.forEach((opt, oIdx) => {
+        html += `<label class="quiz-opt" data-q="${qIdx}" data-o="${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})">
+          <input type="radio" name="q${qIdx}" value="${oIdx}">
+          <span class="quiz-opt-letter">${letters[oIdx]}</span>
+          <span>${opt}</span>
+        </label>`;
+      });
+      html += `</div><div class="quiz-feedback" id="feedback-${qIdx}"></div></div>`;
+    });
+    container.innerHTML = html;
+  }
+
+  function selectOption(qIdx, oIdx) {
+    if (quizSubmitted) return;
+    userAnswers[qIdx] = oIdx;
+    document.querySelectorAll(`[data-q="${qIdx}"]`).forEach(el => el.classList.remove('selected'));
+    document.querySelector(`[data-q="${qIdx}"][data-o="${oIdx}"]`).classList.add('selected');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const answered = userAnswers.filter(a => a !== null).length;
+    const total = activeQuiz.length;
+    const pct = total > 0 ? (answered / total) * 100 : 0;
+    document.getElementById('progressText').textContent = `${answered} / ${total}`;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function submitQuiz() {
+    const unanswered = userAnswers.filter(a => a === null).length;
+    if (unanswered > 0) {
+      const warning = document.getElementById('quizWarning');
+      warning.textContent = `נותרו ${unanswered} שאלות לא נענו. בטוח שאתה רוצה לסיים?`;
+      warning.style.display = 'block';
+      const btn = document.getElementById('submitBtn');
+      if (btn.dataset.confirmed === 'yes') {
+        finishQuiz();
+      } else {
+        btn.dataset.confirmed = 'yes';
+        btn.textContent = 'סיים בכל זאת';
+      }
+      return;
+    }
+    finishQuiz();
+  }
+
+  function finishQuiz() {
+    quizSubmitted = true;
+    let correct = 0;
+    activeQuiz.forEach((item, idx) => {
+      if (userAnswers[idx] === item.correct) correct++;
+    });
+    const total = activeQuiz.length;
+    const pct = Math.round((correct / total) * 100);
+
+    activeQuiz.forEach((item, idx) => {
+      const userAns = userAnswers[idx];
+      const correctAns = item.correct;
+      document.querySelectorAll(`[data-q="${idx}"]`).forEach(el => {
+        const oIdx = parseInt(el.dataset.o);
+        el.classList.remove('selected');
+        if (oIdx === correctAns) el.classList.add('correct');
+        else if (oIdx === userAns) el.classList.add('wrong');
+        el.style.cursor = 'default';
+        el.style.pointerEvents = 'none';
+      });
+      const feedback = document.getElementById(`feedback-${idx}`);
+      const isRight = userAns === correctAns;
+      feedback.className = `quiz-feedback show ${isRight ? 'right' : 'wrong'}`;
+      const userText = userAns !== null ? `<strong>תשובתך:</strong> ${letters[userAns]}. ${item.options[userAns]}` : `<strong>לא נענה.</strong>`;
+      feedback.innerHTML = `
+        ${isRight ? '✓ <strong>נכון!</strong>' : '✗ ' + userText}<br>
+        ${!isRight ? `<strong>התשובה הנכונה:</strong> ${letters[correctAns]}. ${item.options[correctAns]}<br>` : ''}
+        ${item.exp ? `<em>${item.exp}</em>` : ''}
+      `;
+    });
+
+    showResults(correct, total, pct);
+
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('quizWarning').style.display = 'none';
+  }
+
+  function showResults(correct, total, pct) {
+    let grade, gradeColor, msg;
+    if (pct >= 90) {
+      grade = 'מצוין!';
+      gradeColor = 'linear-gradient(135deg, #2d6a2d, #5a8c5a)';
+      msg = 'שליטה מצוינת בחומר. ידע מרשים בכל שלושת הסימנים.';
+    } else if (pct >= 80) {
+      grade = 'טוב מאוד';
+      gradeColor = 'linear-gradient(135deg, #5a8c2d, #8bb05a)';
+      msg = 'שליטה טובה מאוד. כדאי לעבור על המקומות שטעית.';
+    } else if (pct >= 65) {
+      grade = 'טוב';
+      gradeColor = 'linear-gradient(135deg, #c9a961, #8b6f3f)';
+      msg = 'בסיס טוב, אבל יש מקום לחזרה. ראה את התשובות הנכונות.';
+    } else if (pct >= 50) {
+      grade = 'בינוני';
+      gradeColor = 'linear-gradient(135deg, #c97a30, #8b4f2a)';
+      msg = 'כדאי לחזור על החומר. עיין בשאלות ותשובות.';
+    } else {
+      grade = 'צריך חזרה';
+      gradeColor = 'linear-gradient(135deg, #8b2d2d, #5a1f1f)';
+      msg = 'מומלץ לחזור על החומר מתחילה. השתמש בטאב "שאלות ותשובות".';
+    }
+
+    const resultsHtml = `
+      <div class="results">
+        <h2>תוצאות המבחן</h2>
+        <div class="score-circle" style="background: ${gradeColor};">
+          <div class="score-num">${correct}</div>
+          <div class="score-total">מתוך ${total}</div>
+          <div class="score-pct">${pct}%</div>
+        </div>
+        <div class="grade-label" style="color: ${pct >= 80 ? '#2d6a2d' : pct >= 65 ? '#8b6f3f' : '#8b2d2d'};">${grade}</div>
+        <div class="grade-msg">${msg}</div>
+        <button class="primary-btn" onclick="resetQuiz()">התחל מחדש</button>
+        <button class="toggle-btn" style="margin-right: 8px;" onclick="document.getElementById('quiz-questions').scrollIntoView({behavior:'smooth'});">ראה את הסקירה</button>
+      </div>`;
+    const resultsEl = document.getElementById('quiz-results');
+    resultsEl.innerHTML = resultsHtml;
+    resultsEl.style.display = 'block';
+    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetQuiz() {
+    pickRandomQuiz();  // Get a NEW random selection of 20 questions
+    quizSubmitted = false;
+    document.getElementById('submitBtn').style.display = 'inline-block';
+    document.getElementById('submitBtn').textContent = 'סיים מבחן וקבל תוצאות';
+    document.getElementById('submitBtn').dataset.confirmed = '';
+    document.getElementById('quizWarning').style.display = 'none';
+    document.getElementById('quiz-results').style.display = 'none';
+    document.getElementById('quiz-results').innerHTML = '';
+    renderQuiz();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ===== INIT =====
+  renderStudy();
+</script>
+</body>
+</html>
